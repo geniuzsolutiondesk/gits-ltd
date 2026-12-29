@@ -60,15 +60,11 @@
       padding: 1rem 0;
     }
 
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--gold);
-    }
-
-    .brand span {
-      color: var(--text);
+    .brand img {
+      display: block;
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
     }
 
     .nav-links {
@@ -245,6 +241,55 @@
       letter-spacing: 0.05em;
     }
 
+    .document-form {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 1.8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .document-form label {
+      display: block;
+      margin: 1rem 0 0.35rem;
+      font-weight: 600;
+    }
+
+    .document-form input,
+    .document-form select,
+    .document-form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+
+    .document-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .document-form small,
+    #document-status {
+      display: block;
+      color: var(--muted);
+      margin-top: 0.45rem;
+    }
+
+    .document-form .btn {
+      border: 0;
+      cursor: pointer;
+      margin-top: 1.2rem;
+    }
+
+    #document-status:empty {
+      display: none;
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -266,13 +311,16 @@
   </style>
 </head>
 <body>
-  <header>
+  <header id="top">
     <div class="container">
       <nav>
-        <div class="brand">GITS <span>LTD</span></div>
+        <a class="brand" href="#top" aria-label="GITS Ltd home">
+          <img src="logo.png" alt="Geniuz Information and Technology Solution Ltd logo" />
+        </a>
         <div class="nav-links">
           <a href="#services">Services</a>
           <a href="#about">About</a>
+          <a href="#document-request">Send Documents</a>
           <a href="#contact">Contact</a>
         </div>
       </nav>
@@ -356,10 +404,48 @@
             <p><a href="mailto:geniuzsolutiondesk@gmail.com">geniuzsolutiondesk@gmail.com</a></p>
           </div>
           <div class="contact-card">
+            <strong>Phone / WhatsApp</strong>
+            <p><a href="tel:+2348038693836">08038693836</a></p>
+            <p><a href="https://wa.me/2348038693836">Message us on WhatsApp</a></p>
+          </div>
+          <div class="contact-card">
             <strong>Company Registration</strong>
             <p>RC 9167511</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="document-request">
+      <div class="container">
+        <div class="section-title">
+          <h2>Send Us Your <span>Documents</span></h2>
+          <p>Share details about your car papers or other document request, then send the document through WhatsApp.</p>
+        </div>
+        <form class="document-form" id="document-form">
+          <label for="customer-name">Your name</label>
+          <input id="customer-name" name="name" autocomplete="name" required />
+
+          <label for="customer-phone">Your phone number</label>
+          <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required />
+
+          <label for="document-type">What do you need help with?</label>
+          <select id="document-type" name="type" required>
+            <option value="">Choose a service</option>
+            <option>Car / vehicle papers</option>
+            <option>CAC business documents</option>
+            <option>Other document</option>
+          </select>
+
+          <label for="document-notes">Message or document text</label>
+          <textarea id="document-notes" name="notes" placeholder="Type or paste document details here"></textarea>
+
+          <label for="document-file">Choose a photo or document</label>
+          <input id="document-file" name="file" type="file" accept="image/*,.pdf,.doc,.docx" />
+          <small>You can also paste a copied document image into the message box. The file is not uploaded to this website.</small>
+          <p id="document-status" aria-live="polite"></p>
+          <button class="btn btn-primary" type="submit">Continue to WhatsApp</button>
+        </form>
       </div>
     </section>
   </main>
@@ -372,6 +458,58 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const documentForm = document.getElementById("document-form");
+    const documentFile = document.getElementById("document-file");
+    const documentNotes = document.getElementById("document-notes");
+    const documentStatus = document.getElementById("document-status");
+
+    documentNotes.addEventListener("paste", (event) => {
+      const pastedImage = Array.from(event.clipboardData.files).find((file) => file.type.startsWith("image/"));
+      if (!pastedImage) return;
+
+      const extension = pastedImage.type.split("/")[1] || "png";
+      const imageFile = new File([pastedImage], `pasted-document.${extension}`, { type: pastedImage.type });
+      const transfer = new DataTransfer();
+      transfer.items.add(imageFile);
+      documentFile.files = transfer.files;
+      documentStatus.textContent = "Pasted image attached: " + imageFile.name;
+    });
+
+    documentFile.addEventListener("change", () => {
+      documentStatus.textContent = documentFile.files.length
+        ? "Selected: " + documentFile.files[0].name
+        : "";
+    });
+
+    documentForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(documentForm);
+      const file = documentFile.files[0];
+      const details = [
+        "Hello GITS Ltd, I need help with a document.",
+        `Name: ${formData.get("name")}`,
+        `Customer phone: ${formData.get("phone")}`,
+        `Service: ${formData.get("type")}`,
+        formData.get("notes") ? `Details: ${formData.get("notes")}` : ""
+      ].filter(Boolean).join("\n");
+
+      if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ title: "GITS document request", text: details, files: [file] });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+
+      const whatsappUrl = `https://wa.me/2348038693836?text=${encodeURIComponent(details)}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      documentStatus.textContent = file
+        ? `WhatsApp opened with your message. Attach “${file.name}” in WhatsApp before sending.`
+        : "WhatsApp opened with your message. Send it to complete your request.";
+    });
   </script>
 </body>
 </html>
