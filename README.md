@@ -2,6 +2,8 @@
 
 A lightweight, responsive landing page for Geniuz Information and Technology Solution Limited. It is a static site: no build step, package install, server-side form, or database is required.
 
+Live site: <https://geniuzinfotechsolution.pages.dev>
+
 ## Preview locally
 
 From this folder, run:
