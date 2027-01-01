@@ -76,7 +76,14 @@
       border-radius: 50%;
       box-shadow: 0 3px 12px rgba(16, 45, 63, .18);
     }
-    .brand-name { font-size: 1.08rem; font-weight: 800; letter-spacing: -.03em; }
+    .brand-name {
+      max-width: 360px;
+      font-size: .88rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: .025em;
+      text-transform: uppercase;
+    }
     .nav-links { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: .93rem; font-weight: 650; }
     .nav-links a:hover { color: var(--teal-dark); }
@@ -247,7 +254,7 @@
       .container { width: min(560px, calc(100% - 32px)); }
       .header-row { min-height: 70px; flex-wrap: wrap; gap: .2rem 1rem; padding: .65rem 0; }
       .brand img { width: 44px; height: 44px; }
-      .brand-name { font-size: 1rem; }
+      .brand-name { max-width: 220px; font-size: .72rem; }
       .nav-links { display: grid; grid-template-columns: repeat(4, max-content); width: 100%; justify-content: space-between; gap: .3rem; padding: .2rem 0 .1rem; }
       .nav-links a { font-size: .78rem; }
       .nav-links .nav-cta { padding: .48rem .65rem; }
@@ -283,9 +290,9 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" id="top">
     <div class="container header-row">
-      <a class="brand" href="#top" aria-label="GITS Ltd home">
+      <a class="brand" href="#top" aria-label="Geniuz Information and Technology Solution Ltd home">
         <img src="logo.webp" alt="" width="52" height="52" />
-        <span class="brand-name">GITS Ltd</span>
+        <span class="brand-name">GENIUZ INFORMATION AND TECHNOLOGY SOLUTION LTD</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#services">Services</a>
