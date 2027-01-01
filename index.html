@@ -1,514 +1,550 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Geniuz Information & Technology Solution Ltd | GITS Ltd</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#102d3f" />
+  <meta name="description" content="GITS Ltd provides web and software development, ICT support, CAC documentation assistance, and vehicle documentation support in Owerri, Imo State." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GITS Ltd | Technology and Business Support" />
+  <meta property="og:description" content="Practical technology and documentation support from Owerri, Imo State." />
+  <title>GITS Ltd | Technology and Business Support in Owerri</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <style>
     :root {
-      --bg: #0a0a0a;
-      --surface: #141414;
-      --surface-light: #1e1e1e;
-      --text: #f5f5f5;
-      --muted: #b3b3b3;
-      --gold: #d4af37;
-      --gold-light: #f0d060;
-      --border: #2a2a2a;
+      color-scheme: light;
+      --ink: #10222d;
+      --navy: #102d3f;
+      --navy-deep: #0b202d;
+      --teal: #08b8b4;
+      --teal-dark: #087d80;
+      --mist: #f2f6f6;
+      --paper: #fff;
+      --muted: #536772;
+      --line: #dbe5e7;
+      --shadow: 0 20px 60px rgba(16, 45, 63, .09);
+      --radius: 20px;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    img { max-width: 100%; }
+    .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .skip-link {
+      position: fixed;
+      z-index: 300;
+      top: 10px;
+      left: 10px;
+      padding: .7rem 1rem;
+      color: white;
+      background: var(--navy);
+      border-radius: 8px;
+      transform: translateY(-160%);
     }
+    .skip-link:focus { transform: translateY(0); }
+    :focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 3px; }
 
-    .container {
-      width: min(1100px, 92%);
-      margin: 0 auto;
-    }
-
-    /* Header / Nav */
-    header {
+    .site-header {
       position: sticky;
-      top: 0;
       z-index: 100;
-      background: rgba(10, 10, 10, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      top: 0;
+      background: rgba(255, 255, 255, .94);
+      border-bottom: 1px solid rgba(219, 229, 231, .9);
+      backdrop-filter: blur(14px);
     }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1rem 0;
-    }
-
+    .header-row { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .brand { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; flex: 0 0 auto; }
     .brand img {
       display: block;
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0 3px 12px rgba(16, 45, 63, .18);
     }
+    .brand-name { font-size: 1.08rem; font-weight: 800; letter-spacing: -.03em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .93rem; font-weight: 650; }
+    .nav-links a:hover { color: var(--teal-dark); }
+    .nav-links .nav-cta { padding: .72rem 1.05rem; color: white; background: var(--navy); border-radius: 10px; }
+    .nav-links .nav-cta:hover { color: white; background: #19465e; }
 
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    /* Hero */
     .hero {
-      padding: 5.5rem 0 4.5rem;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(4rem, 8vw, 6rem);
+      background: radial-gradient(ellipse at 82% 42%, rgba(8, 184, 180, .11), transparent 35%), var(--mist);
     }
-
-    .badge {
-      display: inline-block;
-      padding: 0.35rem 0.9rem;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      border-radius: 999px;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
+    .hero::after {
+      position: absolute;
+      right: -160px;
+      bottom: -310px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(8, 184, 180, .19);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
     }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.3rem);
-      font-weight: 800;
-      line-height: 1.15;
-      max-width: 820px;
-      margin: 0 auto 1.2rem;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 640px;
-      margin: 0 auto 2.2rem;
-      font-size: 1.05rem;
-    }
-
-    .btn-group {
-      display: flex;
+    .hero-layout { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr); align-items: center; gap: clamp(2rem, 7vw, 6rem); }
+    .eyebrow { display: flex; align-items: center; gap: .65rem; margin: 0 0 1.2rem; color: var(--teal-dark); font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { width: 27px; height: 2px; background: var(--teal); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 690px; margin-bottom: 1.2rem; font-size: clamp(2.8rem, 6.2vw, 5.3rem); line-height: 1.02; letter-spacing: -.065em; }
+    h1 span { color: var(--teal-dark); }
+    .hero-copy { max-width: 580px; margin-bottom: 2rem; color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
+    .button-row { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
       justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 0.85rem 1.8rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: var(--gold);
-      color: #0a0a0a;
-    }
-
-    .btn-primary:hover {
-      background: var(--gold-light);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--gold);
-      color: var(--gold);
-    }
-
-    /* Sections */
-    section {
-      padding: 4.5rem 0;
-    }
-
-    .section-title {
+      gap: .55rem;
+      padding: .8rem 1.2rem;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-weight: 750;
       text-align: center;
-      margin-bottom: 3rem;
+      text-decoration: none;
+      transition: background .18s ease, border-color .18s ease, transform .18s ease;
     }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: white; background: var(--navy); }
+    .button-primary:hover { background: #19465e; }
+    .button-secondary { color: var(--navy); background: transparent; border-color: #b8c9ce; }
+    .button-secondary:hover { background: white; border-color: var(--navy); }
 
-    .section-title h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      margin-bottom: 0.5rem;
+    .hero-panel {
+      position: relative;
+      padding: clamp(1.4rem, 3vw, 2.15rem);
+      overflow: hidden;
+      color: white;
+      background: linear-gradient(145deg, #173d53, var(--navy-deep) 72%);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 26px;
+      box-shadow: 0 30px 80px rgba(16, 45, 63, .22);
     }
+    .hero-panel::before { position: absolute; top: -95px; right: -65px; width: 230px; height: 230px; border: 1px solid rgba(8, 184, 180, .38); border-radius: 50%; content: ""; }
+    .panel-top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.3rem; border-bottom: 1px solid rgba(255,255,255,.15); }
+    .panel-label { color: #a7c2cf; font-size: .73rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .panel-mark { display: grid; width: 38px; height: 38px; place-items: center; color: var(--navy); background: var(--teal); border-radius: 12px; font-weight: 900; }
+    .panel-title { position: relative; margin: 1.35rem 0 1.25rem; font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.2; letter-spacing: -.035em; }
+    .panel-service { position: relative; display: grid; grid-template-columns: 42px 1fr; align-items: start; gap: .85rem; padding: 1rem 0; border-top: 1px solid rgba(255,255,255,.12); }
+    .service-icon { display: grid; width: 40px; height: 40px; place-items: center; color: #75e5e0; background: rgba(8,184,180,.13); border: 1px solid rgba(8,184,180,.25); border-radius: 12px; font-size: .83rem; font-weight: 850; }
+    .panel-service strong { display: block; margin-bottom: .12rem; font-size: .96rem; }
+    .panel-service span:last-child { color: #b9cbd2; font-size: .86rem; }
+    .location-note { position: relative; display: flex; align-items: center; gap: .55rem; margin: 1.25rem 0 0; color: #b9cbd2; font-size: .82rem; }
+    .location-dot { width: 8px; height: 8px; background: var(--teal); border-radius: 50%; box-shadow: 0 0 0 5px rgba(8,184,180,.12); }
 
-    .section-title h2 span {
-      color: var(--gold);
+    section { padding: clamp(4rem, 7vw, 6rem) 0; }
+    .section-heading { max-width: 700px; margin: 0 0 2.2rem; }
+    .section-heading.center { margin-inline: auto; text-align: center; }
+    .section-heading h2 { margin-bottom: .65rem; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.05em; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 1.02rem; }
+    .section-heading .eyebrow { justify-content: center; }
+    .services-section { background: white; }
+    .service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .service-card {
+      min-height: 245px;
+      padding: 1.45rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
     }
+    .service-card:hover { transform: translateY(-3px); border-color: rgba(8,184,180,.65); box-shadow: var(--shadow); }
+    .service-number { display: inline-flex; width: 39px; height: 39px; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: var(--teal-dark); background: #e7f8f7; border-radius: 11px; font-size: .8rem; font-weight: 850; }
+    .service-card h3 { margin-bottom: .55rem; font-size: 1.08rem; line-height: 1.35; letter-spacing: -.02em; }
+    .service-card p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
 
-    .section-title p {
-      color: var(--muted);
-      max-width: 560px;
-      margin: 0 auto;
-    }
+    .about-section { background: var(--mist); }
+    .about-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: clamp(2rem, 7vw, 6rem); }
+    .about-layout .section-heading { margin: 0; }
+    .about-content { padding-left: 1.5rem; border-left: 2px solid var(--teal); }
+    .about-content p { color: var(--muted); }
+    .about-content p:last-child { margin-bottom: 0; }
+    .company-fact { display: inline-flex; align-items: center; gap: .55rem; margin-top: .55rem; padding: .55rem .8rem; color: var(--navy); background: white; border: 1px solid var(--line); border-radius: 9px; font-size: .84rem; font-weight: 750; }
 
-    /* Services Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
+    .process-section { background: white; }
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .process-card { padding: 1.5rem; border-top: 1px solid var(--line); }
+    .process-card span { display: block; margin-bottom: .8rem; color: var(--teal-dark); font-size: .78rem; font-weight: 850; letter-spacing: .1em; }
+    .process-card h3 { margin-bottom: .45rem; font-size: 1.1rem; }
+    .process-card p { margin-bottom: 0; color: var(--muted); font-size: .93rem; }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.8rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: var(--gold);
-    }
-
-    .card h3 {
-      color: var(--gold);
-      margin-bottom: 0.6rem;
-      font-size: 1.15rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* About */
-    .about-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: 12px;
-      padding: 2.2rem;
-    }
-
-    .about-box p + p {
-      margin-top: 1rem;
-    }
-
-    /* Contact */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-      text-align: center;
-    }
-
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.6rem;
-    }
-
-    .contact-card strong {
-      display: block;
-      color: var(--gold);
-      margin-bottom: 0.4rem;
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .document-form {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 1.8rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .document-form label {
-      display: block;
-      margin: 1rem 0 0.35rem;
-      font-weight: 600;
-    }
-
-    .document-form input,
-    .document-form select,
-    .document-form textarea {
+    .request-section { background: var(--navy-deep); color: white; }
+    .request-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: clamp(2rem, 6vw, 5rem); }
+    .request-section .eyebrow { color: #72ded9; }
+    .request-section .section-heading h2 { color: white; }
+    .request-section .section-heading p { color: #b8c9d1; }
+    .request-points { display: grid; gap: .7rem; margin: 1.5rem 0 0; padding: 0; list-style: none; color: #d1e0e5; font-size: .91rem; }
+    .request-points li { display: flex; align-items: start; gap: .65rem; }
+    .request-points li::before { flex: 0 0 auto; margin-top: .15rem; color: #72ded9; content: "✓"; font-weight: 900; }
+    .request-form { padding: clamp(1.2rem, 3vw, 2rem); color: var(--ink); background: white; border: 1px solid rgba(255,255,255,.12); border-radius: 18px; box-shadow: 0 22px 70px rgba(0,0,0,.18); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
+    .field { min-width: 0; }
+    .field-full { grid-column: 1 / -1; }
+    .request-form label { display: block; margin: 0 0 .34rem; font-size: .88rem; font-weight: 750; }
+    .request-form input, .request-form select, .request-form textarea {
       width: 100%;
-      padding: 0.8rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--text);
-      font: inherit;
+      min-height: 47px;
+      padding: .72rem .8rem;
+      color: var(--ink);
+      background: #fbfcfc;
+      border: 1px solid #cbd8db;
+      border-radius: 9px;
     }
+    .request-form textarea { min-height: 118px; resize: vertical; }
+    .request-form input[type="file"] { padding: .58rem; }
+    .request-form input:focus, .request-form select:focus, .request-form textarea:focus { border-color: var(--teal-dark); outline: 3px solid rgba(8,184,180,.16); }
+    .field-help { display: block; margin-top: .38rem; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: 1rem; }
+    .request-form .button-primary { color: white; background: var(--navy); cursor: pointer; }
+    .request-form .button-primary:hover { background: #19465e; }
+    .request-form button:disabled { cursor: not-allowed; opacity: .62; }
+    .request-form .button-secondary { color: var(--navy); border-color: #b8c9ce; }
+    #request-status { min-height: 1.6em; margin: .85rem 0 0; color: #264f5c; font-size: .88rem; }
+    #request-status:empty { display: none; }
+    .privacy-note { margin: 1rem 0 0; padding-top: .9rem; color: var(--muted); border-top: 1px solid var(--line); font-size: .8rem; }
+    noscript { display: block; margin-top: .8rem; color: #8b2635; font-size: .85rem; }
 
-    .document-form textarea {
-      min-height: 110px;
-      resize: vertical;
+    .contact-section { background: var(--mist); }
+    .contact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; }
+    .contact-card { min-width: 0; padding: 1.25rem; background: white; border: 1px solid var(--line); border-radius: 14px; }
+    .contact-card h3 { margin-bottom: .42rem; color: var(--teal-dark); font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; }
+    .contact-card p { margin-bottom: .25rem; font-size: .92rem; overflow-wrap: anywhere; }
+    .contact-card a { text-decoration-color: rgba(8,125,128,.45); text-underline-offset: 3px; }
+    .contact-card a:hover { color: var(--teal-dark); }
+    .contact-footnote { margin: 1.1rem 0 0; color: var(--muted); font-size: .85rem; }
+    .site-footer { padding: 1.5rem 0; color: #bdcdd4; background: #081b26; font-size: .84rem; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .site-footer p { margin: 0; }
+    .back-top { color: white; text-decoration: none; }
+    .back-top:hover { color: #72ded9; }
+
+    @media (max-width: 900px) {
+      .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(290px, .8fr); gap: 2rem; }
+      .service-grid, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .service-card { min-height: 215px; }
+      .about-layout, .request-layout { grid-template-columns: 1fr 1.35fr; gap: 2rem; }
     }
-
-    .document-form small,
-    #document-status {
-      display: block;
-      color: var(--muted);
-      margin-top: 0.45rem;
+    @media (max-width: 700px) {
+      html { scroll-padding-top: 116px; }
+      .container { width: min(560px, calc(100% - 32px)); }
+      .header-row { min-height: 70px; flex-wrap: wrap; gap: .2rem 1rem; padding: .65rem 0; }
+      .brand img { width: 44px; height: 44px; }
+      .brand-name { font-size: 1rem; }
+      .nav-links { display: grid; grid-template-columns: repeat(4, max-content); width: 100%; justify-content: space-between; gap: .3rem; padding: .2rem 0 .1rem; }
+      .nav-links a { font-size: .78rem; }
+      .nav-links .nav-cta { padding: .48rem .65rem; }
+      .hero { padding: 4rem 0 3.5rem; }
+      .hero-layout { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(2.65rem, 12vw, 4rem); }
+      .hero-panel { max-width: 520px; }
+      section { padding: 3.75rem 0; }
+      .about-layout, .request-layout { grid-template-columns: 1fr; gap: 1.6rem; }
+      .about-content { padding-left: 1rem; }
+      .process-grid { grid-template-columns: 1fr; gap: .45rem; }
+      .process-card { padding: 1.1rem 0; }
+      .request-points { margin-top: 1rem; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
     }
-
-    .document-form .btn {
-      border: 0;
-      cursor: pointer;
-      margin-top: 1.2rem;
+    @media (max-width: 460px) {
+      h1 { font-size: clamp(2.35rem, 10.5vw, 3.3rem); }
+      .service-grid, .contact-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .button-row { align-items: stretch; flex-direction: column; }
+      .button-row .button { width: 100%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field-full { grid-column: auto; }
+      .form-actions { align-items: stretch; flex-direction: column; }
+      .form-actions .button { width: 100%; }
     }
-
-    #document-status:empty {
-      display: none;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 600px) {
-      .nav-links {
-        gap: 1rem;
-        font-size: 0.85rem;
-      }
-      .hero {
-        padding: 4rem 0 3.2rem;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
   </style>
 </head>
 <body>
-  <header id="top">
-    <div class="container">
-      <nav>
-        <a class="brand" href="#top" aria-label="GITS Ltd home">
-          <img src="logo.png" alt="Geniuz Information and Technology Solution Ltd logo" />
-        </a>
-        <div class="nav-links">
-          <a href="#services">Services</a>
-          <a href="#about">About</a>
-          <a href="#document-request">Send Documents</a>
-          <a href="#contact">Contact</a>
-        </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="container header-row">
+      <a class="brand" href="#top" aria-label="GITS Ltd home">
+        <img src="logo.webp" alt="" width="52" height="52" />
+        <span class="brand-name">GITS Ltd</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#request">Start a request</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div>
+          <p class="eyebrow">Technology and business support · Owerri, Nigeria</p>
+          <h1 id="hero-title">Make your next step <span>work better.</span></h1>
+          <p class="hero-copy">GITS Ltd helps people and businesses with websites, software, ICT support, and practical documentation assistance.</p>
+          <div class="button-row">
+            <a class="button button-primary" href="#request">Tell us what you need <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#services">Explore services</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="GITS Ltd service areas">
+          <div class="panel-top">
+            <span class="panel-label">A practical place to start</span>
+            <span class="panel-mark" aria-hidden="true">G</span>
+          </div>
+          <h2 class="panel-title">Technology for the day-to-day. Support for what comes next.</h2>
+          <div class="panel-service">
+            <span class="service-icon" aria-hidden="true">01</span>
+            <span><strong>Digital solutions</strong><span>Websites, software and ICT support</span></span>
+          </div>
+          <div class="panel-service">
+            <span class="service-icon" aria-hidden="true">02</span>
+            <span><strong>Documentation support</strong><span>Business and vehicle documentation assistance</span></span>
+          </div>
+          <p class="location-note"><span class="location-dot" aria-hidden="true"></span> Based in Owerri, Imo State</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="services-section" id="services" aria-labelledby="services-title">
       <div class="container">
-        <div class="badge">RC 9167511</div>
-        <h1>Geniuz Information &amp; <span>Technology Solution</span> Limited</h1>
-        <p>
-          Reliable ICT support, systems development, hardware repairs, CAC business registration,
-          and motor vehicle documentation services in Owerri, Imo State.
-        </p>
-        <div class="btn-group">
-          <a href="#services" class="btn btn-primary">Explore Services</a>
-          <a href="#contact" class="btn btn-outline">Contact Us</a>
+        <div class="section-heading center">
+          <p class="eyebrow">How we can help</p>
+          <h2 id="services-title">Services built around <span>real needs.</span></h2>
+          <p>Start with the problem you need solved. We can discuss the right scope and next steps together.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number" aria-hidden="true">01</span>
+            <h3>Web and software development</h3>
+            <p>Websites, web applications, software setup, and maintenance shaped around your work.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number" aria-hidden="true">02</span>
+            <h3>ICT support and repairs</h3>
+            <p>Help with computer and phone diagnostics, troubleshooting, and repair needs.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number" aria-hidden="true">03</span>
+            <h3>CAC and business documentation</h3>
+            <p>Assistance with business registration and related Corporate Affairs Commission documentation.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number" aria-hidden="true">04</span>
+            <h3>Vehicle documentation</h3>
+            <p>Guidance and support with motor vehicle papers and related documentation.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="services">
-      <div class="container">
-        <div class="section-title">
-          <h2>Our <span>Services</span></h2>
-          <p>Practical technology and documentation solutions built for individuals, startups, and established businesses.</p>
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="container about-layout">
+        <div class="section-heading">
+          <p class="eyebrow">About GITS Ltd</p>
+          <h2 id="about-title">Clear help, from a team close to home.</h2>
         </div>
-        <div class="grid">
-          <div class="card">
-            <h3>Systems &amp; Web Development</h3>
-            <p>Custom websites, responsive web apps, software setup, and ongoing system maintenance tailored to your operations.</p>
-          </div>
-          <div class="card">
-            <h3>ICT Support &amp; Repairs</h3>
-            <p>Diagnostics, troubleshooting, and reliable hardware/software repairs for laptops and smartphones.</p>
-          </div>
-          <div class="card">
-            <h3>CAC Business Registration</h3>
-            <p>End-to-end Corporate Affairs Commission filing and business documentation assistance to get you registered smoothly.</p>
-          </div>
-          <div class="card">
-            <h3>Vehicle Documentation</h3>
-            <p>Fast, accurate guidance and processing support for motor vehicle papers and compliance documentation.</p>
-          </div>
+        <div class="about-content">
+          <p>Geniuz Information and Technology Solution Limited is a Nigerian technology and business support company based in Owerri, Imo State.</p>
+          <p>We bring digital work, device support, and documentation assistance together in one place. Tell us what you are trying to do and we will discuss the requirements and next steps with you.</p>
+          <span class="company-fact">Company registration: RC 9167511</span>
         </div>
       </div>
     </section>
 
-    <section id="about">
+    <section class="process-section" aria-labelledby="process-title">
       <div class="container">
-        <div class="section-title">
-          <h2>About <span>GITS Ltd</span></h2>
+        <div class="section-heading">
+          <p class="eyebrow">Getting started</p>
+          <h2 id="process-title">A straightforward way to begin.</h2>
         </div>
-        <div class="about-box">
-          <p>
-            <strong>Geniuz Information and Technology Solution Limited (RC 9167511)</strong> is a registered Nigerian technology
-            and business support company headquartered in Owerri, Imo State.
-          </p>
-          <p>
-            We combine hands-on technical expertise with strict procedural accuracy—helping clients keep their digital systems
-            running, their devices repaired, and their corporate and vehicle documents in order.
-          </p>
+        <div class="process-grid">
+          <article class="process-card">
+            <span>STEP 01</span>
+            <h3>Describe what you need</h3>
+            <p>Choose a service and share enough detail for the team to understand your request.</p>
+          </article>
+          <article class="process-card">
+            <span>STEP 02</span>
+            <h3>Confirm the details</h3>
+            <p>Discuss the requirements, any applicable fees, and the next steps before work begins.</p>
+          </article>
+          <article class="process-card">
+            <span>STEP 03</span>
+            <h3>Move forward together</h3>
+            <p>Once the scope is clear, the team can guide you through the agreed work.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="contact">
+    <section class="request-section" id="request" aria-labelledby="request-title">
+      <div class="container request-layout">
+        <div>
+          <div class="section-heading">
+            <p class="eyebrow">Start a conversation</p>
+            <h2 id="request-title">Tell us what you need.</h2>
+            <p>This form prepares a message for WhatsApp. Review it there and press Send so GITS Ltd receives your request.</p>
+          </div>
+          <ul class="request-points">
+            <li>Use it for technology, repair, business, or vehicle requests.</li>
+            <li>Ask the team to confirm requirements, fees, and timing for your request.</li>
+            <li>If you choose a file, attach it yourself in WhatsApp after the message opens.</li>
+          </ul>
+        </div>
+        <form class="request-form" id="request-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="customer-name">Your name</label>
+              <input id="customer-name" name="name" type="text" autocomplete="name" maxlength="100" required />
+            </div>
+            <div class="field">
+              <label for="customer-phone">Phone number</label>
+              <input id="customer-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required />
+            </div>
+            <div class="field field-full">
+              <label for="service-type">What do you need help with?</label>
+              <select id="service-type" name="service" required>
+                <option value="">Choose a service</option>
+                <option>Web or software development</option>
+                <option>ICT support or device repair</option>
+                <option>CAC or business documentation</option>
+                <option>Vehicle documentation</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="request-details">A few details about your request</label>
+              <textarea id="request-details" name="details" maxlength="1200" placeholder="What are you trying to do? Please avoid entering passwords or sensitive identity details here."></textarea>
+            </div>
+            <div class="field field-full">
+              <label for="request-file">Optional photo or document</label>
+              <input id="request-file" name="file" type="file" accept="image/*,.pdf,.doc,.docx" />
+              <span class="field-help">The site does not upload this file. If you want to share it, attach it in WhatsApp after the message opens.</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button button-primary" id="request-submit" type="submit" disabled>Continue to WhatsApp <span aria-hidden="true">→</span></button>
+            <a class="button button-secondary" id="whatsapp-action" href="https://wa.me/2348038693836" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp request</a>
+          </div>
+          <p id="request-status" aria-live="polite"></p>
+          <p class="privacy-note">Your details are added to a WhatsApp message only when you continue. The message is sent to GITS Ltd only after you review it and press Send in WhatsApp. Do not attach sensitive documents unless you are comfortable sharing them directly.</p>
+          <noscript>JavaScript is needed to prepare this form. You can contact GITS Ltd by phone or email using the details below.</noscript>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="section-title">
-          <h2>Get In <span>Touch</span></h2>
-          <p>Visit our office or reach out online to discuss your project or service request.</p>
+        <div class="section-heading center">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Talk with GITS Ltd.</h2>
+          <p>For a service enquiry, reach out using the contact method that works for you.</p>
         </div>
         <div class="contact-grid">
-          <div class="contact-card">
-            <strong>Office Address</strong>
+          <article class="contact-card">
+            <h3>Office</h3>
             <p>No. 34 Okorie Street, Owerri, Imo State, Nigeria</p>
-          </div>
-          <div class="contact-card">
-            <strong>Email</strong>
+          </article>
+          <article class="contact-card">
+            <h3>Email</h3>
             <p><a href="mailto:geniuzsolutiondesk@gmail.com">geniuzsolutiondesk@gmail.com</a></p>
-          </div>
-          <div class="contact-card">
-            <strong>Phone / WhatsApp</strong>
+          </article>
+          <article class="contact-card">
+            <h3>Phone</h3>
             <p><a href="tel:+2348038693836">08038693836</a></p>
-            <p><a href="https://wa.me/2348038693836">Message us on WhatsApp</a></p>
-          </div>
-          <div class="contact-card">
-            <strong>Company Registration</strong>
-            <p>RC 9167511</p>
-          </div>
+          </article>
+          <article class="contact-card">
+            <h3>WhatsApp</h3>
+            <p><a id="whatsapp-contact" href="https://wa.me/2348038693836" target="_blank" rel="noopener noreferrer">Message GITS Ltd</a></p>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <section id="document-request">
-      <div class="container">
-        <div class="section-title">
-          <h2>Send Us Your <span>Documents</span></h2>
-          <p>Share details about your car papers or other document request, then send the document through WhatsApp.</p>
-        </div>
-        <form class="document-form" id="document-form">
-          <label for="customer-name">Your name</label>
-          <input id="customer-name" name="name" autocomplete="name" required />
-
-          <label for="customer-phone">Your phone number</label>
-          <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required />
-
-          <label for="document-type">What do you need help with?</label>
-          <select id="document-type" name="type" required>
-            <option value="">Choose a service</option>
-            <option>Car / vehicle papers</option>
-            <option>CAC business documents</option>
-            <option>Other document</option>
-          </select>
-
-          <label for="document-notes">Message or document text</label>
-          <textarea id="document-notes" name="notes" placeholder="Type or paste document details here"></textarea>
-
-          <label for="document-file">Choose a photo or document</label>
-          <input id="document-file" name="file" type="file" accept="image/*,.pdf,.doc,.docx" />
-          <small>You can also paste a copied document image into the message box. The file is not uploaded to this website.</small>
-          <p id="document-status" aria-live="polite"></p>
-          <button class="btn btn-primary" type="submit">Continue to WhatsApp</button>
-        </form>
+        <p class="contact-footnote">Registered company: Geniuz Information and Technology Solution Limited · RC 9167511</p>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <p>&copy; <span id="year"></span> Geniuz Information and Technology Solution Limited. All rights reserved.</p>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>© <span id="year"></span> Geniuz Information and Technology Solution Limited.</p>
+      <a class="back-top" href="#top">Back to top ↑</a>
     </div>
   </footer>
 
   <script>
+    const requestForm = document.getElementById("request-form");
+    const submitButton = document.getElementById("request-submit");
+    const fileInput = document.getElementById("request-file");
+    const requestStatus = document.getElementById("request-status");
+    const whatsappContact = document.getElementById("whatsapp-contact");
+    const whatsappAction = document.getElementById("whatsapp-action");
+
     document.getElementById("year").textContent = new Date().getFullYear();
+    submitButton.disabled = false;
 
-    const documentForm = document.getElementById("document-form");
-    const documentFile = document.getElementById("document-file");
-    const documentNotes = document.getElementById("document-notes");
-    const documentStatus = document.getElementById("document-status");
+    function clearPreparedRequest() {
+      requestStatus.textContent = "";
+      whatsappAction.hidden = true;
+      whatsappAction.removeAttribute("href");
+    }
 
-    documentNotes.addEventListener("paste", (event) => {
-      const pastedImage = Array.from(event.clipboardData.files).find((file) => file.type.startsWith("image/"));
-      if (!pastedImage) return;
-
-      const extension = pastedImage.type.split("/")[1] || "png";
-      const imageFile = new File([pastedImage], `pasted-document.${extension}`, { type: pastedImage.type });
-      const transfer = new DataTransfer();
-      transfer.items.add(imageFile);
-      documentFile.files = transfer.files;
-      documentStatus.textContent = "Pasted image attached: " + imageFile.name;
+    requestForm.addEventListener("input", clearPreparedRequest);
+    requestForm.addEventListener("change", (event) => {
+      clearPreparedRequest();
+      if (event.target === fileInput && fileInput.files.length) {
+        requestStatus.textContent = `Selected: ${fileInput.files[0].name}. Attach it in WhatsApp after the message opens.`;
+      }
     });
 
-    documentFile.addEventListener("change", () => {
-      documentStatus.textContent = documentFile.files.length
-        ? "Selected: " + documentFile.files[0].name
-        : "";
-    });
-
-    documentForm.addEventListener("submit", async (event) => {
+    requestForm.addEventListener("submit", (event) => {
       event.preventDefault();
+      if (!requestForm.reportValidity()) return;
 
-      const formData = new FormData(documentForm);
-      const file = documentFile.files[0];
-      const details = [
-        "Hello GITS Ltd, I need help with a document.",
+      const formData = new FormData(requestForm);
+      const file = fileInput.files[0];
+      const message = [
+        "Hello GITS Ltd, I would like help with a service request.",
         `Name: ${formData.get("name")}`,
         `Customer phone: ${formData.get("phone")}`,
-        `Service: ${formData.get("type")}`,
-        formData.get("notes") ? `Details: ${formData.get("notes")}` : ""
+        `Service: ${formData.get("service")}`,
+        formData.get("details") ? `Details: ${formData.get("details")}` : "",
+        file ? `File to attach: ${file.name}` : "",
+        "Please confirm the requirements, any applicable fee, and next steps."
       ].filter(Boolean).join("\n");
 
-      if (file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ title: "GITS document request", text: details, files: [file] });
-          return;
-        } catch (error) {
-          if (error.name === "AbortError") return;
-        }
-      }
+      const whatsappUrl = new URL(whatsappContact.href);
+      whatsappUrl.searchParams.set("text", message);
+      whatsappAction.href = whatsappUrl.toString();
+      whatsappAction.hidden = false;
 
-      const whatsappUrl = `https://wa.me/2348038693836?text=${encodeURIComponent(details)}`;
-      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-      documentStatus.textContent = file
-        ? `WhatsApp opened with your message. Attach “${file.name}” in WhatsApp before sending.`
-        : "WhatsApp opened with your message. Send it to complete your request.";
+      const whatsappWindow = window.open(whatsappAction.href, "_blank");
+      if (whatsappWindow) {
+        whatsappWindow.opener = null;
+        requestStatus.textContent = file
+          ? `WhatsApp opened. Attach “${file.name}”, review the message, then press Send.`
+          : "WhatsApp opened. Review the message, then press Send to contact GITS Ltd.";
+      } else {
+        requestStatus.textContent = "Your message is ready. If WhatsApp did not open, select Open WhatsApp request.";
+      }
     });
   </script>
 </body>
