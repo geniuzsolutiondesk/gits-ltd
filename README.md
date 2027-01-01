@@ -18,6 +18,8 @@ Then open <http://localhost:5174>.
 
 The form prepares an enquiry in WhatsApp with the customer's name, phone number, selected service, notes, and (when selected) the filename. The customer reviews the message, attaches any file directly in WhatsApp, and presses **Send**. The website does not upload files or track requests. GITS Ltd needs to reply to the WhatsApp conversation to confirm requirements, fees, and next steps.
 
+The customer feedback form prepares a WhatsApp message with the selected service, satisfaction rating, and optional name and comments. Feedback is delivered only when the customer reviews the message and presses **Send** in WhatsApp; the website does not store submissions.
+
 ## Before public release
 
 - Confirm the company name, RC number, address, phone number, email, and listed services.

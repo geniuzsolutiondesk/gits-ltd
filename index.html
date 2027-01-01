@@ -227,6 +227,11 @@
     #request-status { min-height: 1.6em; margin: .85rem 0 0; color: #264f5c; font-size: .88rem; }
     #request-status:empty { display: none; }
     .privacy-note { margin: 1rem 0 0; padding-top: .9rem; color: var(--muted); border-top: 1px solid var(--line); font-size: .8rem; }
+    .feedback-section { background: white; }
+    .feedback-form { max-width: 760px; margin: 0 auto; }
+    #feedback-status { min-height: 1.6em; margin: .85rem 0 0; color: #264f5c; font-size: .88rem; }
+    #feedback-status:empty { display: none; }
+    .feedback-invite { margin-top: 1.2rem; }
     noscript { display: block; margin-top: .8rem; color: #8b2635; font-size: .85rem; }
 
     .contact-section { background: var(--mist); }
@@ -488,6 +493,60 @@
           </article>
         </div>
         <p class="contact-footnote">Registered company: Geniuz Information and Technology Solution Limited · RC 9167511</p>
+        <div class="button-row feedback-invite">
+          <a class="button button-secondary" href="#feedback">Share customer feedback</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feedback-section" id="feedback" aria-labelledby="feedback-title">
+      <div class="container">
+        <div class="section-heading center">
+          <p class="eyebrow">Customer feedback</p>
+          <h2 id="feedback-title">How was your experience?</h2>
+          <p>Share a satisfaction rating and any comments with the GITS Ltd team.</p>
+        </div>
+        <form class="request-form feedback-form" id="feedback-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="feedback-service">What service did you receive?</label>
+              <select id="feedback-service" name="service" required>
+                <option value="">Choose a service</option>
+                <option>Web or software development</option>
+                <option>ICT support or device repair</option>
+                <option>CAC or business documentation</option>
+                <option>Vehicle documentation</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="feedback-rating">How satisfied are you?</label>
+              <select id="feedback-rating" name="rating" required>
+                <option value="">Choose a rating</option>
+                <option value="1">1 — Very dissatisfied</option>
+                <option value="2">2 — Dissatisfied</option>
+                <option value="3">3 — Neutral</option>
+                <option value="4">4 — Satisfied</option>
+                <option value="5">5 — Very satisfied</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="feedback-name">Your name (optional)</label>
+              <input id="feedback-name" name="name" type="text" autocomplete="name" maxlength="100" />
+            </div>
+            <div class="field field-full">
+              <label for="feedback-comment">Your comments (optional)</label>
+              <textarea id="feedback-comment" name="comment" maxlength="1200" placeholder="What went well, or what could we improve?"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button button-primary" id="feedback-submit" type="submit" disabled>Continue to WhatsApp feedback <span aria-hidden="true">→</span></button>
+            <a class="button button-secondary" id="feedback-action" href="https://wa.me/2348038693836" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp feedback</a>
+          </div>
+          <p id="feedback-status" aria-live="polite"></p>
+          <p class="privacy-note">This website does not store feedback. GITS Ltd receives it only after you review the prepared WhatsApp message and press Send.</p>
+          <noscript>JavaScript is needed to prepare this feedback message. You can send feedback directly using the WhatsApp contact details above.</noscript>
+        </form>
       </div>
     </section>
   </main>
@@ -506,9 +565,14 @@
     const requestStatus = document.getElementById("request-status");
     const whatsappContact = document.getElementById("whatsapp-contact");
     const whatsappAction = document.getElementById("whatsapp-action");
+    const feedbackForm = document.getElementById("feedback-form");
+    const feedbackSubmit = document.getElementById("feedback-submit");
+    const feedbackStatus = document.getElementById("feedback-status");
+    const feedbackAction = document.getElementById("feedback-action");
 
     document.getElementById("year").textContent = new Date().getFullYear();
     submitButton.disabled = false;
+    feedbackSubmit.disabled = false;
 
     function clearPreparedRequest() {
       requestStatus.textContent = "";
@@ -553,6 +617,48 @@
           : "WhatsApp opened. Review the message, then press Send to contact GITS Ltd.";
       } else {
         requestStatus.textContent = "Your message is ready. If WhatsApp did not open, select Open WhatsApp request.";
+      }
+    });
+
+    function clearPreparedFeedback() {
+      feedbackStatus.textContent = "";
+      feedbackAction.hidden = true;
+      feedbackAction.removeAttribute("href");
+    }
+
+    feedbackForm.addEventListener("input", clearPreparedFeedback);
+    feedbackForm.addEventListener("change", clearPreparedFeedback);
+    feedbackForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!feedbackForm.reportValidity()) return;
+
+      const formData = new FormData(feedbackForm);
+      const ratingText = {
+        "1": "Very dissatisfied",
+        "2": "Dissatisfied",
+        "3": "Neutral",
+        "4": "Satisfied",
+        "5": "Very satisfied"
+      }[formData.get("rating")];
+      const message = [
+        "Hello GITS Ltd, I would like to share feedback about a service.",
+        `Service: ${formData.get("service")}`,
+        `Satisfaction: ${formData.get("rating")}/5 (${ratingText})`,
+        formData.get("name") ? `Name: ${formData.get("name")}` : "",
+        formData.get("comment") ? `Comments: ${formData.get("comment")}` : ""
+      ].filter(Boolean).join("\n");
+
+      const whatsappUrl = new URL(whatsappContact.href);
+      whatsappUrl.searchParams.set("text", message);
+      feedbackAction.href = whatsappUrl.toString();
+      feedbackAction.hidden = false;
+
+      const whatsappWindow = window.open(feedbackAction.href, "_blank");
+      if (whatsappWindow) {
+        whatsappWindow.opener = null;
+        feedbackStatus.textContent = "WhatsApp opened with your feedback. Review it and press Send to share it with GITS Ltd.";
+      } else {
+        feedbackStatus.textContent = "Your feedback is ready. If WhatsApp did not open, select Open WhatsApp feedback.";
       }
     });
   </script>
